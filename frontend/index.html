@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aivora — AI Projects &amp; Services Marketplace</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <h1>Aiv<span>ora</span></h1>
+        <p>Sign in to access your workspace</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="setAuthMode('login')">Log In</button>
+        <button id="tabRegister" class="auth-tab" onclick="setAuthMode('register')">Create Account</button>
+      </div>
+
+      <div id="authError" class="auth-error"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input id="loginEmail" type="email" required placeholder="name@aivora.io">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input id="loginPassword" type="password" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Log In</button>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Account Role</label>
+          <select id="regRole" onchange="toggleRoleFields()">
+            <option value="Freelancer">Freelancer (Offer AI Skills &amp; Bid)</option>
+            <option value="Client">Client / Organization (Post Projects)</option>
+          </select>
+        </div>
+
+        <div id="freelancerRegFields">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input id="regName" placeholder="e.g. Kasun Perera">
+          </div>
+          <div class="form-group">
+            <label>Hourly Rate (USD)</label>
+            <input id="regRate" type="number" step="0.01" min="5" value="65">
+          </div>
+          <div class="form-group">
+            <label>Professional Bio</label>
+            <textarea id="regBio" rows="2" placeholder="Describe your AI engineering background..."></textarea>
+          </div>
+        </div>
+
+        <div id="clientRegFields" class="hidden">
+          <div class="form-group">
+            <label>Organization Name</label>
+            <input id="regOrg" placeholder="e.g. LankaAI Solutions">
+          </div>
+          <div class="form-group">
+            <label>Contact Person Name</label>
+            <input id="regCont" placeholder="e.g. Nimal Silva">
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input id="regAddr" placeholder="e.g. Colombo 03, Sri Lanka">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input id="regPhone" placeholder="e.g. +94 11 234 5678">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input id="regEmail" type="email" required placeholder="you@domain.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input id="regPassword" type="password" minlength="6" required placeholder="Minimum 6 characters">
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Create Account</button>
+      </form>
+
+      <div class="demo-roles">
+        <p>Quick-fill accounts by role:</p>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" onclick="fillDemo('aisha.rahman@aivora.io','pass123')">
+            Freelancer<small>aisha.rahman@aivora.io</small>
+          </button>
+          <button type="button" class="demo-btn" onclick="fillDemo('mvance@finsight.io','pass123')">
+            Client / Org<small>mvance@finsight.io</small>
+          </button>
+          <button type="button" class="demo-btn" onclick="fillDemo('admin@aivora.io','admin123')">
+            Admin Staff<small>admin@aivora.io</small>
+          </button>
+          <button type="button" class="demo-btn" onclick="fillDemo('manager@aivora.io','manager123')">
+            Manager<small>manager@aivora.io</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="appShell" class="hidden">
+    <header class="navbar">
+      <div class="nav-left">
+        <a class="brand-logo" onclick="goHomeForRole()">Aiv<span>ora</span></a>
+        <nav class="nav-links" id="navLinks"></nav>
+      </div>
+
+      <div class="nav-search">
+        <input id="globalSearchInput" type="text" placeholder="Search projects or talent..." onkeydown="if(event.key==='Enter') handleGlobalSearch()">
+        <select id="globalSearchType" onchange="handleGlobalSearch()">
+          <option value="jobs">Jobs</option>
+          <option value="talent">Talent</option>
+        </select>
+      </div>
+
+      <div class="nav-right">
+        <div class="user-chip">
+          <span id="userDisplayName"></span>
+          <span id="userRoleBadge" class="role-pill"></span>
+        </div>
+        <button class="btn-outline btn-sm" onclick="handleLogout()">Log Out</button>
+      </div>
+    </header>
+
+    <div id="dbBanner" class="db-banner">Connecting...</div>
+
+    <main id="appRoot" class="container"></main>
+  </div>
+
+  <div id="jobDrawer" class="drawer-overlay" onclick="if(event.target===this) closeJobDrawer()">
+    <div class="drawer-panel" id="drawerContent"></div>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modalBody"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
